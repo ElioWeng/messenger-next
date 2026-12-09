@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* MESSENGER NEXT design tokens — Phase 1B Telegram 化（方案 §2.5）。
+   主色为本项目独立选取的蓝色 #2F7CF6 / #5B9BF5，仅作“蓝色系、Telegram
+   风格”的方向参照，不照搬 Telegram 官方色值，不使用 Telegram 商标/Logo。 */
+:root {
+  --brand: #2f7cf6;
+  --brand-hover: #2563d8;
+  /* 品牌色文字用加深版（浅色 #2563D8 on 白 5.45 / 深色 #7FB0F7 on 深底 8.35，AA 通过）；
+     品牌填充上的文字用深色（浅色 #11181C on #2F7CF6 4.55 / 深色 #0F1417 on #5B9BF5 6.58，AA 通过）。
+     直接用 --brand 作小字（浅色 3.94 / 深色白字 2.82）未达 AA 4.5，故不用。 */
+  --brand-text: #2563d8;
+  --on-brand: #11181c;
+  --accent: #ff6b4a;
+  --bg: #ffffff;
+  --bg-2: #f4f6f7;
+  --bg-3: #e9edef;
+  --text-1: #11181c;
+  --text-2: #5b6b72;
+  /* --text-3（Phase 2 加深，WCAG AA 实测）：旧 #8a9a9f 在气泡底仅 2.38–2.92、
+     白底 2.92、bg-2 上 2.69，均未达 4.5；新 #54666d 在最弱背景（自有气泡
+     #d9eafd）上 4.90、白底 6.00、bg-2 上 5.54。代价：--text-3 比 --text-2
+     略深，三级层级弱化，但小字可读性优先。 */
+  --text-3: #54666d;
+  --border: #e3e8ea;
+  /* 气泡：自己浅蓝底深字，对方白底（深色：自己深蓝底浅字，对方深灰底） */
+  --bubble-own: #d9eafd;
+  --bubble-other: #ffffff;
+  --bubble-me: #d9eafd;
+  /* 日期 pill 浅色：旧 rgba(17,24,28,.55) 叠白底后白字仅 3.99；透明度提至 .70
+     后等效 #585d60，白字 6.67，达标。深色 pill 不变（19.95）。 */
+  --pill-bg: rgba(17, 24, 28, 0.7);
+  --success: #1f9d55;
+  --danger: #d92d20;
+  /* 分级圆角（方案 §2.5）：气泡 14px / 输入框 18px / 卡片 10px / 按钮 8px */
+  --radius-bubble: 14px;
+  --radius-input: 18px;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --chat-font-size: 15px;
+}
+
+.dark {
+  --brand: #5b9bf5;
+  --brand-hover: #7fb0f7;
+  --brand-text: #7fb0f7;
+  --on-brand: #0f1417;
+  --accent: #ff8a66;
+  --bg: #0f1417;
+  --bg-2: #181f23;
+  --bg-3: #232c31;
+  --text-1: #edf2f3;
+  --text-2: #9aa8ad;
+  /* --text-3（Phase 2 提亮，WCAG AA 实测）：旧 #6b7a80 在自有气泡底仅 2.59、
+     对方气泡底 3.09、深底 4.17、bg-2 深底 3.75，均未达 4.5；新 #a2b0b5 在
+     最弱背景（自有气泡 #1e3a5f）上 5.16、对方气泡底 6.17、深底 8.31。 */
+  --text-3: #a2b0b5;
+  --border: #2a3439;
+  --bubble-own: #1e3a5f;
+  --bubble-other: #232e3b;
+  --bubble-me: #1e3a5f;
+  --pill-bg: rgba(0, 0, 0, 0.55);
+  --success: #34d399;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg-2);
+  --color-bg3: var(--bg-3);
+  --color-text1: var(--text-1);
+  --color-text2: var(--text-2);
+  --color-text3: var(--text-3);
+  --color-border: var(--border);
+  --color-bubble-own: var(--bubble-own);
+  --color-bubble-other: var(--bubble-other);
+  --color-bubble-me: var(--bubble-me);
+  --color-pill-bg: var(--pill-bg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* Smooth theme transition (respects reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .theme-fade {
+    transition: background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* 修复移动端输入框 placeholder 换行被裁剪（KNOWN_ISSUES 遗留）：
+   placeholder 行高与正文一致、允许换行，textarea 由 JS 按内容自动增高。 */
+textarea::placeholder,
+input::placeholder {
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+}
+textarea {
+  line-height: 1.5;
+}
+
+/* 跳转到被引用/搜索到的消息时的高亮闪烁 */
+@keyframes msg-flash {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  30% { box-shadow: 0 0 0 3px var(--brand); }
+}
+.msg-flash {
+  animation: msg-flash 1.2s ease-out 2;
+}
+
+/* 聊天字号档（设置页“聊天设置”写入 localStorage mn-chat-font-size 后生效） */
+.chat-text {
+  font-size: var(--chat-font-size);
+}

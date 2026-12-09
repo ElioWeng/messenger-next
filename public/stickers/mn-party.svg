@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img">
+<!-- Original artwork for MESSENGER NEXT, drawn in-house 2026-11-13. Not copied from Telegram / LINE / any third party. -->
+<circle cx="256" cy="256" r="200" fill="#FFD93D" stroke="#1F2937" stroke-width="10"/>
+<path d="M170 240 Q190 210 210 240" stroke="#1F2937" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M302 240 Q322 210 342 240" stroke="#1F2937" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="256" cy="315" rx="55" ry="42" fill="#7C2D12" stroke="#1F2937" stroke-width="8"/><ellipse cx="256" cy="335" rx="30" ry="16" fill="#F87171"/><path d="M256 56 L290 120 L340 130 L300 170 L315 225 L256 195 L197 225 L212 170 L172 130 L222 120 Z" fill="#E5484D" stroke="#1F2937" stroke-width="6"/>
+</svg>
